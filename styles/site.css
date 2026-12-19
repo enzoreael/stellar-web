@@ -1,0 +1,2306 @@
+/* Stellar website styles. */
+
+@font-face {
+    font-family: "Geist";
+    src: url("../assets/fonts/Geist-Variable.woff2") format("woff2-variations");
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Geist Mono";
+    src: url("../assets/fonts/GeistMono-Variable.woff2") format("woff2-variations");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    interpolate-size: allow-keywords;
+    --bg: #0a0a0a;
+    --tile: #141414;
+    --widget: #1e1e1e;
+    --widget-2: #262626;
+    --text: #f5f5f5;
+    --text-2: #a3a3a3;
+    --text-3: #737373;
+    --line: rgba(255, 255, 255, 0.07);
+    --blue: #8fc3ff;
+    --font: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --mono: "Geist Mono", "Cascadia Mono", Consolas, monospace;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+    --drift: cubic-bezier(0.33, 0, 0.15, 1);
+    --page: min(1200px, 100% - 48px);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+* {
+    margin: 0;
+}
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    /* No rubber band past the page edges on a trackpad. */
+    overscroll-behavior: none;
+    background: var(--bg);
+}
+body {
+    overscroll-behavior: none;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+::selection {
+    background: rgba(143, 195, 255, 0.35);
+}
+img,
+svg {
+    display: block;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+ul,
+ol {
+    padding: 0;
+    list-style: none;
+}
+figure {
+    margin: 0;
+}
+:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+.Hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.SkipLink {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+}
+.SkipLink:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+.Container {
+    width: var(--page);
+    margin-inline: auto;
+}
+.Icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+/* ---------- Buttons ---------- */
+.Button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+        background-color 180ms ease,
+        filter 180ms ease;
+}
+.Button.Small {
+    height: 36px;
+    padding: 0 16px;
+    font-size: 14px;
+    gap: 8px;
+}
+.Button.Small .Icon {
+    width: 15px;
+    height: 15px;
+}
+.Primary {
+    background: #fafafa;
+    color: #0a0a0a;
+}
+.Glass {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+@media (hover: hover) and (pointer: fine) {
+    .Primary:hover {
+        filter: brightness(0.88);
+    }
+    .Glass:hover {
+        background: rgba(255, 255, 255, 0.14);
+    }
+}
+.Button:active {
+    filter: brightness(0.8);
+}
+
+/* ---------- Header ---------- */
+.Header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 50;
+}
+.HeaderBar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: var(--page);
+    height: 76px;
+    margin-inline: auto;
+}
+.Brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+.BrandMark {
+    width: 22px;
+    height: 22px;
+}
+.HeaderLinks {
+    display: flex;
+    gap: 30px;
+}
+.HeaderLinks a {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 160ms ease;
+}
+.HeaderEnd {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+}
+.HeaderGit {
+    color: rgba(255, 255, 255, 0.72);
+    transition: color 160ms ease;
+}
+.HeaderGit svg {
+    width: 20px;
+    height: 20px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .HeaderLinks a:hover,
+    .HeaderGit:hover {
+        color: #fff;
+    }
+}
+
+/* ---------- Hero ---------- */
+/* --u is one pixel of a 1440 by 900 picture, so layers line up on every screen. */
+.Hero {
+    --u: max(0.66px, min(100vw / 1440, 100svh / 900));
+    --side: calc((100% - min(1200px, 100% - 48px)) / 2);
+    position: relative;
+    height: calc(var(--u) * 900);
+    overflow: hidden;
+    isolation: isolate;
+}
+.Backs,
+.Figures,
+.HeroShade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.Backs {
+    z-index: -1;
+}
+.Back,
+.BackArt {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+.BackArt img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--at, 50%) 0;
+}
+/* Out-of-focus copy of the background, shown only while games change. */
+.BackArt .Soft {
+    opacity: 0;
+}
+/* Darkens the left behind the words and fades into the page at the bottom. */
+.Back::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom, transparent 58%, rgba(10, 10, 10, 0.72) 84%, var(--bg) 99%),
+        linear-gradient(to right, rgba(8, 8, 10, var(--shade, 0.4)), transparent 62%),
+        linear-gradient(rgba(8, 8, 10, var(--dark, 0)), rgba(8, 8, 10, var(--dark, 0)));
+}
+.Figures {
+    z-index: 2;
+}
+.Figure {
+    position: absolute;
+    left: calc(var(--side) + (var(--x) - 120) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+}
+.Figure img {
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+/* Cut at the waist, fading out before the cut. */
+.Figure[data-game="re2"] img {
+    -webkit-mask: linear-gradient(to bottom, #000 66%, transparent 92%);
+    mask: linear-gradient(to bottom, #000 66%, transparent 92%);
+}
+/* Light from Miles' fist on the words behind it. */
+.FigureGlow {
+    position: absolute;
+    left: -12%;
+    top: 11%;
+    width: 44%;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, rgba(255, 165, 60, 0.55), rgba(255, 125, 30, 0.2) 42%, transparent);
+}
+.HeroShade {
+    z-index: 3;
+    background:
+        linear-gradient(to bottom, rgba(8, 8, 10, 0.62), transparent 14%),
+        linear-gradient(to bottom, transparent 66%, rgba(10, 10, 10, 0.75) 88%, var(--bg) 99.5%);
+}
+/* No layer of its own, so the headline can sit behind the character. */
+.HeroCopy {
+    width: var(--page);
+    margin-inline: auto;
+    padding-top: calc(var(--u) * 156);
+}
+.HeroCopy > * {
+    position: relative;
+    z-index: 4;
+}
+.OpenSource {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: calc(var(--u) * 22);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 160ms ease;
+}
+.OpenSource svg {
+    width: 18px;
+    height: 18px;
+    color: #f2a7c3;
+}
+@media (hover: hover) and (pointer: fine) {
+    .OpenSource:hover {
+        color: #fff;
+    }
+}
+.HeroCopy > .HeroTitle {
+    z-index: 1;
+    width: max-content;
+    font-size: calc(var(--u) * 114);
+    font-weight: 650;
+    line-height: 0.96;
+    letter-spacing: -0.052em;
+}
+.HeroTitle span {
+    color: rgba(255, 255, 255, 0.66);
+}
+.HeroLine {
+    max-width: 25.5rem;
+    margin-top: calc(var(--u) * 24);
+    color: rgba(255, 255, 255, 0.84);
+    font-size: clamp(1rem, calc(var(--u) * 18.5), 1.3rem);
+    text-wrap: balance;
+}
+.HeroActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: max-content;
+    max-width: 100%;
+    margin-top: calc(var(--u) * 32);
+}
+/* The tiny tilt stops browsers from snapping small text to whole pixels as it rises. */
+.Motion .HeroCopy > * {
+    animation: rise-in 850ms cubic-bezier(0.22, 0.7, 0.3, 1) both;
+    will-change: transform;
+}
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0) rotate(0.02deg);
+    }
+}
+.Motion .Back.First {
+    animation: fade-in 900ms ease both;
+}
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+.Motion .Figure.First {
+    animation: figure-in 1300ms var(--ease-out) 260ms both;
+}
+@keyframes figure-in {
+    from {
+        opacity: 0;
+        translate: calc(var(--u) * 90) 0;
+    }
+}
+.Motion .Figure img {
+    animation: figure-float 5s ease-in-out infinite alternate;
+}
+.Motion .BackArt {
+    transform-origin: 70% 30%;
+    animation: back-drift 16s ease-in-out infinite alternate;
+}
+.Motion .FigureGlow {
+    animation: glow 1.7s ease-in-out infinite alternate;
+}
+.Hero[data-paused] :is(.Figure img, .BackArt, .FigureGlow) {
+    animation-play-state: paused;
+}
+@keyframes figure-float {
+    from {
+        transform: translate3d(0, calc(var(--u) * 5), 0);
+    }
+    to {
+        transform: translate3d(calc(var(--u) * -8), calc(var(--u) * -5), 0) scale(1.008);
+    }
+}
+@keyframes back-drift {
+    from {
+        transform: scale(1.03);
+    }
+    to {
+        transform: scale(1.1);
+    }
+}
+@keyframes glow {
+    from {
+        opacity: 0.72;
+    }
+}
+/* Fine grain behind the GTA VI hub. */
+.HorizonGrain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.09;
+    -webkit-mask: linear-gradient(to bottom, transparent 42%, #000 72%);
+    mask: linear-gradient(to bottom, transparent 42%, #000 72%);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Sections and tiles ---------- */
+.Section {
+    position: relative;
+    padding: 120px 0;
+}
+.SectionHead {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 46rem;
+    margin: 0 auto 56px;
+    text-align: center;
+}
+.SectionTitle {
+    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+    font-weight: 650;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    /* Takes back the space after the last letter, so the words sit in the middle. */
+    translate: -0.0225em 0;
+}
+.SectionLine {
+    max-width: 40rem;
+    color: var(--text-2);
+    font-size: 1.1rem;
+}
+.Note {
+    max-width: 44rem;
+    margin: 28px auto 0;
+    color: var(--text-3);
+    font-size: 14px;
+    text-align: center;
+}
+/* A tile: the dark panel every piece sits on. */
+.Tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--tile);
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+/* A widget: a piece of the app on a tile. */
+.Widget {
+    background: var(--widget);
+    border-radius: 18px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+        0 24px 50px -20px rgba(0, 0, 0, 0.8);
+}
+.Pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+}
+
+/* ---------- Cinematic and Classic ---------- */
+.LooksGrid {
+    display: grid;
+    gap: 16px;
+}
+.LookTile {
+    padding: 52px 56px 0;
+}
+.LookTitle {
+    font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+.Pop,
+.Flat {
+    position: relative;
+    margin: 0 0 -70px;
+}
+/* Cinematic: window cut off at the top, character standing out of it. */
+.Pop {
+    margin-top: 40px;
+}
+.PopFrame {
+    aspect-ratio: 1 / 0.5375;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #000;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 40px 80px -30px rgba(0, 0, 0, 0.9);
+}
+.PopShot {
+    display: block;
+    width: 100%;
+    height: auto;
+    translate: 0 -14%;
+}
+.PopCut {
+    position: absolute;
+    left: 45.14%;
+    top: 0;
+    width: 54.86%;
+    height: auto;
+    translate: 0 -14%;
+    pointer-events: none;
+    /* Only the top matters; lower down the cut-out matches the screen, so it fades. */
+    -webkit-mask: linear-gradient(to bottom, #000 45%, transparent 68%);
+    mask: linear-gradient(to bottom, #000 45%, transparent 68%);
+}
+/* Classic: the whole window. */
+.Flat {
+    margin-top: 48px;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 40px 80px -30px rgba(0, 0, 0, 0.9);
+}
+.Flat img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---------- Library ---------- */
+.Library {
+    padding-bottom: 0;
+    overflow: hidden;
+}
+.Library .SectionHead {
+    margin-bottom: 0;
+}
+.Marks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 34px;
+    margin-top: 18px;
+}
+.Marks li {
+    position: relative;
+    color: rgba(255, 255, 255, 0.55);
+    transition: color 200ms ease;
+}
+.Marks svg {
+    width: 30px;
+    height: 30px;
+}
+.Marks span {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 10px);
+    translate: -50% 4px;
+    color: var(--text-2);
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity 200ms ease,
+        translate 300ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .Marks li:hover {
+        color: #fff;
+    }
+    .Marks li:hover span {
+        opacity: 1;
+        translate: -50% 0;
+    }
+}
+.Wall {
+    position: relative;
+    height: 760px;
+    margin-top: 0;
+    overflow: hidden;
+    perspective: 1500px;
+    contain: layout paint;
+}
+/* Clear middle; only covers at the far edges go soft. */
+.Wall::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    -webkit-mask: radial-gradient(ellipse 60% 64% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.6) 82%, #000 100%);
+    mask: radial-gradient(ellipse 60% 64% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.6) 82%, #000 100%);
+}
+/* Fades the wall into the page, painted over it rather than masked. */
+.Wall::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        linear-gradient(to bottom, var(--bg) 0%, var(--bg) 4%, rgba(10, 10, 10, 0.82) 16%, rgba(10, 10, 10, 0.5) 30%, rgba(10, 10, 10, 0.18) 42%, transparent 50%, transparent 54%, rgba(10, 10, 10, 0.2) 62%, rgba(10, 10, 10, 0.55) 74%, rgba(10, 10, 10, 0.86) 86%, var(--bg) 96%),
+        linear-gradient(to right, var(--bg) 0%, rgba(10, 10, 10, 0.6) 12%, transparent 32%, transparent 68%, rgba(10, 10, 10, 0.6) 88%, var(--bg) 100%);
+}
+.WallPlane {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    gap: 18px;
+    translate: -50% -50%;
+    transform: rotateX(40deg) rotateZ(-22deg);
+    transform-style: preserve-3d;
+}
+.Col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 170px;
+    will-change: transform;
+}
+.Motion .Col {
+    animation: col calc(var(--speed) * 1s) linear infinite;
+    animation-direction: var(--dir, normal);
+}
+/* Columns hold covers twice and slide one set, so the wall is always covered. */
+@keyframes col {
+    from {
+        transform: translateY(25%);
+    }
+    to {
+        transform: translateY(-25%);
+    }
+}
+.Cover {
+    flex: none;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--widget);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+.Cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Widgets ---------- */
+.Bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+.Bento .Tile {
+    padding: 0 30px 30px;
+}
+.Bento .Tile.Wide {
+    grid-column: span 2;
+}
+.TileArt {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    height: 320px;
+    margin: 0 -30px 22px;
+}
+/* Above the widget's shadow, which reaches down behind it. */
+.TileTitle {
+    position: relative;
+    font-size: 1.7rem;
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+}
+
+/* ---------- Performance ---------- */
+.Perf {
+    place-items: center start;
+    padding-left: 30px;
+}
+.PerfShot {
+    position: absolute;
+    top: 0;
+    left: 26%;
+    width: 74%;
+    /* Reaches the tile's bottom edge, where it has fully faded. */
+    height: calc(100% + 80px);
+    object-fit: cover;
+    object-position: 60% 40%;
+    /* Fades out to the left under the card and towards the bottom. */
+    -webkit-mask:
+        linear-gradient(to right, transparent, #000 42%),
+        linear-gradient(to bottom, #000 30%, rgba(0, 0, 0, 0.5) 62%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask:
+        linear-gradient(to right, transparent, #000 42%),
+        linear-gradient(to bottom, #000 30%, rgba(0, 0, 0, 0.5) 62%, transparent 100%);
+    mask-composite: intersect;
+    opacity: 0.85;
+}
+.PerfCard {
+    position: relative;
+    width: min(420px, 70%);
+    padding: 22px 24px 20px;
+    background: rgba(30, 30, 30, 0.78);
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+.PerfTop {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+.PerfTop b {
+    font-size: 54px;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+.PerfTop span {
+    color: var(--text-2);
+    font-size: 18px;
+}
+.PerfTop em {
+    margin-left: auto;
+    color: var(--text-3);
+    font-size: 13px;
+    font-style: normal;
+}
+/* The frame rate graph: a strip scrolling left, fading at both ends. */
+.Bars {
+    height: 60px;
+    margin: 16px 0 18px;
+    overflow: hidden;
+    -webkit-mask: linear-gradient(to right, transparent, #000 22%, #000 86%, transparent);
+    mask: linear-gradient(to right, transparent, #000 22%, #000 86%, transparent);
+}
+.BarsTrack {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    width: calc(var(--slot, 12px) * 37);
+    height: 100%;
+    will-change: translate;
+}
+.BarsTrack span {
+    flex: none;
+    width: calc(var(--slot, 12px) - 4px);
+    height: calc(var(--v) * 100%);
+    border-radius: 3px;
+    background: linear-gradient(to top, #2d6fb8, #6fb4f0);
+    transform-origin: bottom;
+    transition: scale 800ms var(--ease-out) calc(var(--i) * 14ms);
+}
+.Motion [data-reveal]:not(.In) .BarsTrack span {
+    scale: 1 0;
+}
+.PerfFigs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.PerfFigs div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.PerfFigs dt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-3);
+    font-size: 12px;
+}
+.PerfFigs dt svg {
+    flex: none;
+    width: 13px;
+    height: 13px;
+}
+.PerfFigs dd {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Collections ---------- */
+.Shelf {
+    display: grid;
+    gap: 6px;
+    width: calc(100% - 60px);
+    padding: 8px;
+}
+.Shelf li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px;
+    border-radius: 12px;
+}
+.Shelf li:first-child {
+    background: var(--widget-2);
+}
+.Mini {
+    position: relative;
+    flex: none;
+    width: 66px;
+    height: 52px;
+}
+.Mini img {
+    position: absolute;
+    top: 0;
+    width: 36px;
+    height: 52px;
+    border-radius: 6px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1.5px var(--widget), 0 6px 12px -4px rgba(0, 0, 0, 0.7);
+}
+.Mini img:nth-child(1) {
+    left: 0;
+    z-index: 3;
+}
+.Mini img:nth-child(2) {
+    left: 15px;
+    z-index: 2;
+    filter: brightness(0.8);
+}
+.Mini img:nth-child(3) {
+    left: 30px;
+    z-index: 1;
+    filter: brightness(0.6);
+}
+.ShelfName {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+.ShelfName b {
+    font-size: 15px;
+}
+.ShelfName small {
+    color: var(--text-3);
+    font-size: 13px;
+}
+.Shelf em {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-2);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+}
+
+/* ---------- Playtime ---------- */
+.Playtime {
+    position: relative;
+    width: calc(100% - 60px);
+    padding: 18px 20px 14px;
+}
+.PlayHead {
+    display: flex;
+    flex-direction: column;
+}
+.PlayHead span {
+    color: var(--text-3);
+    font-size: 13px;
+}
+.PlayHead b {
+    font-size: 34px;
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+.Curve {
+    width: 100%;
+    height: 120px;
+    margin-top: 8px;
+    overflow: visible;
+    /* The line fades in from and out to nothing. */
+    -webkit-mask: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+.CurveArea {
+    fill: url(#CurveFill);
+}
+.CurveLine {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+.CurveDot {
+    fill: #fff;
+}
+.Peak {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--widget-2);
+    color: var(--text-2);
+    font-size: 12px;
+}
+.Peak b {
+    color: var(--text);
+}
+
+/* ---------- Always in view ---------- */
+.NowShot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+    -webkit-mask: linear-gradient(to bottom, #000 40%, transparent);
+    mask: linear-gradient(to bottom, #000 40%, transparent);
+}
+.NowPill {
+    position: relative;
+    gap: 12px;
+    padding: 7px 18px 7px 7px;
+    background: rgba(30, 30, 30, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+.NowPill img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.NowPill span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+.NowPill b {
+    font-size: 14px;
+}
+.NowPill small {
+    color: #7fd8a8;
+    font-size: 12px;
+}
+.NowPill time {
+    margin-left: 6px;
+    color: var(--text-2);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Store ---------- */
+.Deal {
+    width: calc(100% - 60px);
+    padding: 16px;
+}
+.DealTop {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.DealTop img {
+    width: 48px;
+    aspect-ratio: 2 / 3;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.DealBody {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+.DealName {
+    color: var(--text-2);
+    font-size: 13px;
+}
+.DealPrice {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+.DealPrice b {
+    font-size: 26px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+}
+.DealPrice s {
+    color: var(--text-3);
+    font-size: 14px;
+}
+.DealPrice i {
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(143, 195, 255, 0.14);
+    color: var(--blue);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+}
+.History {
+    position: relative;
+    margin-top: 16px;
+}
+.History svg {
+    width: 100%;
+    height: 96px;
+    overflow: visible;
+    -webkit-mask: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+.HistoryArea {
+    fill: url(#HistoryFill);
+}
+.HistoryLine {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.HistoryLow {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.25);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+    vector-effect: non-scaling-stroke;
+}
+.DealLow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+}
+.HistoryMonths {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-top: 8px;
+    color: var(--text-3);
+    font-size: 11px;
+}
+
+/* ---------- Yours ---------- */
+.Kept {
+    display: grid;
+    gap: 4px;
+    width: calc(100% - 60px);
+    padding: 10px;
+}
+.Kept li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.Kept .Chip {
+    width: 34px;
+    height: 34px;
+    margin: 0;
+}
+.Kept .Chip svg {
+    width: 16px;
+    height: 16px;
+}
+.Kept li > span:last-child {
+    margin-left: auto;
+    color: #7fd8a8;
+    font-size: 13px;
+}
+
+/* ---------- GTA VI ---------- */
+.Gta {
+    isolation: isolate;
+}
+/* Faint grainy Vice City sunset behind the logo. */
+.Sunset {
+    position: absolute;
+    inset: -220px 0 35%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    /* Fades in and out so it never starts or stops on a line. */
+    -webkit-mask: linear-gradient(to bottom, transparent 0%, #000 38%, #000 58%, transparent 100%);
+    mask: linear-gradient(to bottom, transparent 0%, #000 38%, #000 58%, transparent 100%);
+}
+.SunsetGlow {
+    position: absolute;
+    left: 50%;
+    top: -60px;
+    width: 1500px;
+    height: 900px;
+    translate: -50% 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(closest-side at 50% 45%, rgba(255, 120, 180, 0.22), rgba(255, 150, 90, 0.12) 45%, rgba(130, 80, 220, 0.08) 70%, transparent);
+    filter: blur(30px);
+}
+.Sunset .HorizonGrain {
+    -webkit-mask: radial-gradient(ellipse 50% 45% at 50% 40%, #000, transparent);
+    mask: radial-gradient(ellipse 50% 45% at 50% 40%, #000, transparent);
+}
+.GtaHead {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    text-align: center;
+}
+.GtaLogo {
+    width: 452px;
+    max-width: 100%;
+    height: auto;
+    translate: 1.49% 0;
+}
+/* The hub cut off at the top, with Jason and Lucia standing out of it. */
+.GtaPop {
+    margin: 110px 0 0;
+}
+.GtaPop .PopFrame {
+    aspect-ratio: 1 / 0.5;
+}
+.GtaPop .PopShot {
+    translate: 0 -16%;
+}
+.GtaPop .PopCut {
+    left: 34.72%;
+    top: -20%;
+    width: 59.72%;
+    translate: none;
+    -webkit-mask: linear-gradient(to bottom, #000 50%, transparent 72%);
+    mask: linear-gradient(to bottom, #000 50%, transparent 72%);
+}
+.GtaGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+.GtaGrid .Tile {
+    padding: 0 30px 30px;
+}
+.GtaGrid .TileArt {
+    height: auto;
+    padding: 34px 0 10px;
+}
+.GtaGrid .Tile.Wide {
+    grid-column: span 2;
+}
+/* ---------- Hub pieces ---------- */
+.AppPane {
+    width: calc(100% - 60px);
+    padding: 14px;
+    border-radius: 18px;
+    background: #050505;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+        0 24px 50px -20px rgba(0, 0, 0, 0.8);
+    color: #f5f5f5;
+    font-size: 14px;
+    text-align: left;
+}
+.AppChips {
+    display: flex;
+    gap: 6px;
+    margin: 2px 4px 10px;
+}
+.AppChips span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #161616;
+    color: #a1a1aa;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+.AppChips i {
+    color: #85858e;
+    font-style: normal;
+}
+/* NVIDIA's mark after its name, cropped to the eye (24 by 15.9). */
+.GpuMark {
+    width: 14.8px;
+    height: 9.8px;
+    opacity: 0.85;
+}
+.AppChips span[data-on] {
+    background: #f5f5f5;
+    color: #0a0a0a;
+}
+.AppChips span[data-on] i {
+    color: #52525b;
+}
+.AppList {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+}
+.Litem {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 8px 12px 8px 10px;
+    border-radius: 14px;
+}
+.Litem.InUse {
+    background: rgba(63, 178, 127, 0.07);
+}
+.LitemArt,
+.VodkaMark {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    object-fit: cover;
+}
+.LitemArt.Larp {
+    background: radial-gradient(circle at 30% 18%, #e6cdff, #a463ff 52%, #7a2cf0);
+}
+.LitemIcon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    color: #a1a1aa;
+}
+.LitemIcon svg {
+    width: 20px;
+    height: 20px;
+}
+.InUse .LitemIcon {
+    color: #3fb27f;
+}
+.LitemText {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+.LitemTitle {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    overflow: hidden;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.LitemTitle svg {
+    align-self: center;
+    width: 13px;
+    height: 13px;
+    margin-left: -4px;
+    color: #85858e;
+}
+.LitemTitle em {
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+}
+.Ok {
+    color: #3fb27f;
+}
+.LitemTitle code {
+    color: #85858e;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+}
+.LitemMeta {
+    overflow: hidden;
+    color: #85858e;
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.LitemRuns {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    min-width: 190px;
+    line-height: 1.35;
+}
+.LitemRuns b,
+.Runs b {
+    color: #3fb27f;
+    font-size: 14px;
+    font-weight: 500;
+}
+.LitemRuns small,
+.Runs small {
+    color: #85858e;
+    font-size: 12.5px;
+}
+.LitemDone {
+    display: grid;
+    place-items: center;
+    padding: 0 8px;
+    color: #3fb27f;
+}
+.LitemDone svg {
+    width: 17px;
+    height: 17px;
+}
+.Litem[data-off] .LitemText,
+.Litem[data-off] .LitemArt {
+    opacity: 0.45;
+}
+.AppPill {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: #f0f0f0;
+    color: #0a0a0a;
+    font-size: 13px;
+    font-weight: 600;
+}
+.AppPill svg {
+    width: 12px;
+    height: 12px;
+}
+.AppDots {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    color: #85858e;
+}
+.AppDots svg {
+    width: 18px;
+    height: 18px;
+}
+.AppHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 6px 12px;
+}
+.AppHead b {
+    font-size: 17px;
+    font-weight: 600;
+}
+.AppNote {
+    color: #85858e;
+    font-size: 13px;
+}
+.AppGhost,
+.AppSelect {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #161616;
+    font-size: 13px;
+    font-weight: 500;
+}
+.AppSelect {
+    height: 34px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+.AppGhost svg,
+.AppSelect svg {
+    width: 14px;
+    height: 14px;
+    color: #a1a1aa;
+}
+/* Switch: off is a faint track, on is near white with a dark knob. */
+.AppSwitch {
+    position: relative;
+    flex: none;
+    width: 38px;
+    height: 22px;
+    margin-left: auto;
+    border-radius: 999px;
+    background: rgba(245, 245, 245, 0.16);
+}
+.AppSwitch::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f5f5f5;
+}
+.AppSwitch[data-on] {
+    background: #e5e5e5;
+}
+.AppSwitch[data-on]::after {
+    left: 18px;
+    background: #101010;
+}
+/* Last session and Your build side by side, as on the Play tab. */
+.AppPane.Split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 20px;
+    padding: 16px 18px 18px;
+}
+.AppCard {
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: #111111;
+}
+.AppFigs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.AppFigs.Two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.AppFigs dt {
+    color: #85858e;
+    font-size: 13px;
+}
+.AppFigs dd {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.AppFigs dd small {
+    color: #85858e;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+.AppFigs dd.Small {
+    font-size: 15px;
+}
+.AppCaption {
+    margin-top: 12px;
+    color: #85858e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.BuildHead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.BuildHead > svg:last-child {
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    color: #85858e;
+}
+.Runs {
+    display: flex;
+    flex-direction: column;
+    margin: 14px 0 12px;
+}
+.MoreSection {
+    padding-top: 40px;
+}
+/* ---------- And a lot more ---------- */
+.Grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 44px 40px;
+    padding: 48px;
+    border-radius: 28px;
+    background: var(--tile);
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+.Grid li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.Chip {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: var(--widget-2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    color: #fff;
+}
+.Chip svg {
+    width: 21px;
+    height: 21px;
+}
+.Grid b {
+    font-size: 16px;
+    font-weight: 600;
+}
+.Grid span:not(.Chip) {
+    color: var(--text-2);
+    font-size: 14px;
+}
+
+/* ---------- Questions ---------- */
+.Questions .SectionLine a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.3);
+    text-underline-offset: 3px;
+}
+.QuestionList {
+    display: grid;
+    gap: 10px;
+    max-width: 780px;
+    margin-inline: auto;
+}
+.QuestionList details {
+    border-radius: 20px;
+    background: var(--tile);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: background-color 250ms ease;
+}
+.QuestionList details[open] {
+    background: #181818;
+}
+.QuestionList details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+        block-size 450ms var(--ease-move),
+        content-visibility 450ms allow-discrete;
+}
+.QuestionList details[open]::details-content {
+    block-size: auto;
+}
+.QuestionList summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 22px 22px 26px;
+    font-size: 17px;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    list-style: none;
+}
+.QuestionList summary::-webkit-details-marker {
+    display: none;
+}
+/* A plus in a round chip that turns into a cross. */
+.Toggle {
+    position: relative;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--widget-2);
+    transition:
+        rotate 450ms var(--ease-move),
+        background-color 250ms ease;
+}
+.Toggle::before,
+.Toggle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text-2);
+    translate: -50% -50%;
+}
+.Toggle::after {
+    rotate: 90deg;
+}
+details[open] .Toggle {
+    rotate: 135deg;
+    background: #fafafa;
+}
+details[open] .Toggle::before,
+details[open] .Toggle::after {
+    background: #0a0a0a;
+}
+@media (hover: hover) and (pointer: fine) {
+    .QuestionList summary:hover .Toggle {
+        background: #333;
+    }
+    .QuestionList details[open] summary:hover .Toggle {
+        background: #fafafa;
+    }
+}
+.Answer {
+    max-width: 40rem;
+    padding: 0 26px 24px;
+    color: var(--text-2);
+    font-size: 15.5px;
+}
+
+/* ---------- Download ---------- */
+.Closing {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: min(80vh, 760px);
+    margin-top: 40px;
+    overflow: hidden;
+    isolation: isolate;
+    text-align: center;
+}
+.ClosingArt {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.5;
+}
+.ClosingArt img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.ClosingArt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(60% 55% at 50% 50%, rgba(10, 10, 10, 0.78), rgba(10, 10, 10, 0.45) 70%, transparent),
+        linear-gradient(to bottom, var(--bg), rgba(10, 10, 10, 0.3) 30%, rgba(10, 10, 10, 0.3) 70%, var(--bg));
+}
+.ClosingContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 140px 24px;
+}
+.ClosingMark {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 26px;
+}
+.ClosingTitle {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 650;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    translate: -0.046em 0;
+}
+.ClosingLine {
+    margin-top: 16px;
+    color: var(--text-2);
+    font-size: 1.15rem;
+}
+
+.ClosingContent .HeroActions {
+    margin-top: 32px;
+}
+
+/* ---------- Footer ---------- */
+.Footer {
+    position: relative;
+    padding: 40px 0 0;
+    overflow: hidden;
+}
+.FooterInner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 32px;
+}
+.FooterLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    margin-left: auto;
+    color: var(--text-2);
+    font-size: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .FooterLinks a:hover {
+        color: var(--text);
+    }
+}
+.FooterLegal {
+    flex-basis: 100%;
+    max-width: 52rem;
+    color: var(--text-3);
+    font-size: 13px;
+}
+.FooterWord {
+    margin: 30px 0 -0.24em;
+    font-size: clamp(6rem, 25vw, 24rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.07em;
+    text-align: center;
+    translate: -0.05em 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 75%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    user-select: none;
+}
+
+/* ---------- Image changes ---------- */
+.Art {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+.Art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.Motion .Art img {
+    animation: drift 4s var(--drift) both;
+}
+@keyframes drift {
+    from {
+        opacity: 0;
+        transform: translate3d(-4%, 0, 0) scale(1.08);
+    }
+    22% {
+        opacity: 1;
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Rolling numbers ---------- */
+/* Padding and negative margin cancel, so lines keep their height and baseline. */
+.Roll {
+    display: inline;
+    font-variant-numeric: tabular-nums;
+    white-space: pre;
+}
+/* Isolated from rules like ".Card span" around it. */
+.Roll.Roll span {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: none;
+}
+.Roll.Roll .RollCol {
+    --pad: 0.3em;
+    position: relative;
+    display: inline-block;
+    vertical-align: baseline;
+    padding-block: var(--pad);
+    margin-block: calc(var(--pad) * -1);
+    perspective: 240px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--pad), #000 calc(100% - var(--pad)), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--pad), #000 calc(100% - var(--pad)), transparent);
+}
+.Roll.Roll .RollSize {
+    display: inline;
+    visibility: hidden;
+}
+.Roll.Roll .RollFace {
+    position: absolute;
+    inset: var(--pad) 0;
+    display: block;
+    text-align: center;
+    backface-visibility: hidden;
+    will-change: transform, filter;
+}
+.Roll.Roll .RollChar {
+    display: inline;
+}
+
+/* ---------- Reveals ---------- */
+.Motion [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 900ms ease,
+        transform 1100ms var(--ease-out);
+}
+.Motion [data-reveal].In {
+    opacity: 1;
+    transform: none;
+}
+.Motion .Bento .Tile:nth-child(3n + 2) {
+    transition-delay: 90ms;
+}
+.Motion .Bento .Tile:nth-child(3n) {
+    transition-delay: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+.WallPlane[data-paused] .Col {
+    animation-play-state: paused;
+}
+
+/* ---------- Downloads ---------- */
+.Queue {
+    width: calc(100% - 60px);
+    max-width: 640px;
+    padding: 6px;
+}
+.Queue li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+}
+.Queue img {
+    width: 52px;
+    aspect-ratio: 2 / 3;
+    flex: none;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.QueueBody {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+.QueueTop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+.QueueTop em {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-3);
+    font-size: 12px;
+    font-style: normal;
+}
+.QueueTop em svg {
+    width: 12px;
+    height: 12px;
+}
+.QueueTop > span {
+    margin-left: auto;
+    color: var(--text-2);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+.QueueBar {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+}
+.QueueBar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #fafafa;
+    transform: scaleX(var(--p));
+    transform-origin: 0 50%;
+    transition: transform 900ms linear;
+}
+.QueueMeta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-3);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Tablets ---------- */
+@media (width < 960px) {
+    .Section {
+        padding: 96px 0;
+    }
+    .LookTile {
+        padding: 40px 36px 0;
+    }
+    .Bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* Five small tiles and two columns: the last one fills its row. */
+    .Bento .Tile:has(.Kept) {
+        grid-column: span 2;
+    }
+    .HeaderLinks a {
+        padding: 12px 0;
+    }
+    .Litem code,
+    .AppDots {
+        display: none;
+    }
+    .LitemRuns {
+        min-width: 0;
+    }
+    .Grid {
+        gap: 36px 28px;
+        padding: 36px;
+    }
+}
+
+/* ---------- Phones ---------- */
+@media (width < 700px) {
+    :root {
+        --page: calc(100% - 32px);
+    }
+    .Section {
+        padding: 72px 0;
+    }
+    .SectionHead {
+        gap: 12px;
+        margin-bottom: 32px;
+    }
+    .SectionLine {
+        font-size: 1rem;
+        text-wrap: balance;
+    }
+    .Tile,
+    .Grid {
+        border-radius: 24px;
+    }
+
+    .HeaderBar {
+        display: flex;
+        justify-content: space-between;
+        height: 64px;
+    }
+    .HeaderLinks {
+        display: none;
+    }
+    .HeaderGit {
+        margin: -12px;
+        padding: 12px;
+    }
+
+    /* Words first, the character below them. */
+    .Hero {
+        --u: calc(100vw / 900);
+        height: auto;
+        padding-bottom: calc(var(--u) * 830);
+    }
+    .HeroCopy {
+        padding-top: 92px;
+    }
+    /* The words lie over the whole picture here, so all of it is dimmed behind them. */
+    .Back::after {
+        background:
+            linear-gradient(to bottom, transparent 62%, rgba(10, 10, 10, 0.72) 86%, var(--bg) 99%),
+            linear-gradient(to bottom, rgba(8, 8, 10, 0.42) 45%, transparent 75%),
+            linear-gradient(rgba(8, 8, 10, var(--dark, 0)), rgba(8, 8, 10, var(--dark, 0)));
+    }
+    .OpenSource {
+        margin-bottom: 14px;
+    }
+    .HeroCopy > .HeroTitle {
+        font-size: clamp(2.9rem, 14.6vw, 5.4rem);
+    }
+    .HeroLine {
+        margin-top: 16px;
+        font-size: 1rem;
+    }
+    .HeroActions {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        margin-top: 22px;
+    }
+    .Figures {
+        display: grid;
+        place-items: end center;
+    }
+    .Figure {
+        position: relative;
+        left: auto;
+        top: auto;
+        grid-area: 1 / 1;
+        width: auto;
+    }
+    .Figure img {
+        width: auto;
+        max-width: none;
+        height: calc(var(--u) * 800);
+    }
+
+    .LookTile {
+        padding: 26px 18px 0;
+    }
+    .LookTitle {
+        font-size: 1.9rem;
+    }
+    .Pop,
+    .Flat {
+        margin-bottom: -18px;
+    }
+    .Flat {
+        width: 165%;
+        margin-top: 24px;
+    }
+
+    .Marks {
+        gap: 18px 30px;
+        max-width: 260px;
+        margin-inline: auto;
+    }
+    .Wall {
+        height: 500px;
+    }
+    .WallPlane {
+        scale: 0.72;
+    }
+
+    .Bento,
+    .GtaGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+    .Bento .Tile.Wide,
+    .Bento .Tile:has(.Kept),
+    .GtaGrid .Tile.Wide {
+        grid-column: auto;
+    }
+    .Bento .Tile,
+    .GtaGrid .Tile {
+        padding: 0 20px 24px;
+    }
+    .TileArt {
+        height: auto;
+        margin: 0 -20px 20px;
+        padding: 20px 0 6px;
+    }
+    .TileArt:has(.NowPill) {
+        height: 260px;
+    }
+    .TileTitle {
+        font-size: 1.5rem;
+    }
+    .Shelf,
+    .Playtime,
+    .Deal,
+    .Kept,
+    .Queue {
+        width: calc(100% - 40px);
+    }
+
+    /* The game on top, its numbers over the lower half. */
+    .Perf {
+        place-items: end center;
+        height: 400px;
+    }
+    .PerfShot {
+        left: 0;
+        width: 100%;
+        height: 100%;
+        -webkit-mask: linear-gradient(to bottom, #000 45%, transparent);
+        mask: linear-gradient(to bottom, #000 45%, transparent);
+    }
+    .PerfCard {
+        width: calc(100% - 40px);
+        padding: 18px 20px;
+    }
+    .PerfTop em {
+        white-space: nowrap;
+    }
+
+    .Queue li {
+        gap: 14px;
+        padding: 12px;
+    }
+    .QueueTop b,
+    .QueueMeta span {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+    .QueueMeta {
+        gap: 12px;
+    }
+    .QueueMeta span:last-child {
+        flex: none;
+    }
+    /* Only the launcher's icon fits beside the name. */
+    .QueueTop em {
+        flex: none;
+        font-size: 0;
+    }
+
+    .GtaHead {
+        gap: 18px;
+    }
+    .GtaLogo {
+        width: 320px;
+    }
+    /* Zoomed in on the right side of the hub, where the characters are. */
+    .GtaPop {
+        margin: 76px 0 0;
+    }
+    .GtaPop .PopFrame {
+        aspect-ratio: 1 / 0.655;
+    }
+    .GtaPop .PopShot {
+        width: 145%;
+        max-width: none;
+        margin-left: -45%;
+    }
+    .GtaPop .PopCut {
+        left: 5.35%;
+        top: -22.1%;
+        width: 86.6%;
+    }
+    .GtaGrid .TileArt {
+        padding: 20px 0 4px;
+    }
+    .AppPane {
+        width: calc(100% - 24px);
+        padding: 10px;
+    }
+    .AppChips {
+        flex-wrap: wrap;
+        margin: 2px 2px 8px;
+    }
+    .AppChips span {
+        padding: 0 10px;
+        font-size: 12px;
+    }
+    .AppChips span:last-child {
+        display: none;
+    }
+    .Litem {
+        gap: 12px;
+        padding: 8px;
+    }
+    .LitemIcon {
+        width: 28px;
+    }
+    /* A build: its name, whether it runs here, and Play. */
+    .Wide .Litem {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 2px 12px;
+    }
+    .Wide .Litem > :first-child,
+    .Wide .AppPill {
+        grid-row: span 2;
+    }
+    .Wide .LitemText {
+        align-self: end;
+    }
+    .Wide .Litem .LitemMeta,
+    .LitemRuns small {
+        display: none;
+    }
+    .Wide .LitemRuns {
+        grid-area: 2 / 2;
+        align-self: start;
+    }
+    .Wide .AppPill {
+        grid-area: 1 / 3 / span 2;
+    }
+    .AppPane.Split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 12px;
+    }
+
+    .Grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 18px;
+        padding: 24px 20px;
+    }
+    .Chip {
+        margin-bottom: 6px;
+    }
+    .QuestionList summary {
+        gap: 14px;
+        padding: 18px 16px 18px 20px;
+        font-size: 16px;
+    }
+    .Answer {
+        padding: 0 20px 20px;
+        font-size: 15px;
+    }
+
+    .Closing {
+        min-height: 0;
+        margin-top: 0;
+    }
+    .ClosingArt img {
+        object-position: 78% 50%;
+    }
+    .ClosingContent {
+        width: var(--page);
+        padding: 110px 0;
+    }
+    .ClosingTitle {
+        font-size: clamp(2.8rem, 14vw, 5rem);
+        text-wrap: balance;
+    }
+    .ClosingContent .HeroActions {
+        max-width: 340px;
+    }
+
+    .FooterInner {
+        gap: 14px;
+    }
+    .FooterLinks {
+        flex-basis: 100%;
+        gap: 0 22px;
+        margin-left: 0;
+    }
+    .FooterLinks a {
+        display: block;
+        padding: 10px 0;
+    }
+    .FooterWord {
+        font-size: 31vw;
+    }
+}
+
+/* ---------- Very small phones ---------- */
+@media (width < 350px) {
+    .PerfTop em,
+    .DealPrice s,
+    .Litem .Ok,
+    .QueueMeta span:first-child:not(:only-child),
+    .LitemRuns {
+        display: none;
+    }
+    .PerfFigs dt {
+        gap: 4px;
+        font-size: 11px;
+    }
+}
